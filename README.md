@@ -2,6 +2,8 @@
 
 A bilingual (Arabic / English) dashboard demo with full RTL support. All data is sample data.
 
+**Live demo:** https://portfolio-dashboard-neon-one.vercel.app
+
 - Arabic and English with correct RTL / LTR layout (logical CSS)
 - Stat cards, monthly revenue chart, searchable orders table
 - Dark and light mode, mobile friendly

@@ -79,7 +79,7 @@ export default function App() {
   }, [lang, theme, t.title])
 
   const money = (value: number) =>
-    new Intl.NumberFormat(locale(lang), { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value)
+    new Intl.NumberFormat(locale(lang), { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(value)
   const date = (value: string, options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(locale(lang), options).format(new Date(value))
 
