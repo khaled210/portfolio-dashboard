@@ -78,8 +78,11 @@ export default function App() {
     document.title = t.title
   }, [lang, theme, t.title])
 
+  // Arabic spells the currency out: the "US$" symbol reorders badly in RTL text.
   const money = (value: number) =>
-    new Intl.NumberFormat(locale(lang), { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(value)
+    lang === 'ar'
+      ? `${new Intl.NumberFormat(locale(lang), { maximumFractionDigits: 0 }).format(value)} دولار`
+      : new Intl.NumberFormat(locale(lang), { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value)
   const date = (value: string, options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(locale(lang), options).format(new Date(value))
 
